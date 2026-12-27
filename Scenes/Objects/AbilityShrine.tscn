@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://Scripts/Objects/AbilityShrine.gd" type="Script" id=1]
+[ext_resource path="res://Assets/Sprites/FX/glow.png" type="Texture" id=2]
+[ext_resource path="res://Assets/Sprites/Props/pedestal.png" type="Texture" id=3]
+[ext_resource path="res://Resources/SpriteFrames/shard_forge.tres" type="SpriteFrames" id=4]
+
+[sub_resource type="CanvasItemMaterial" id=1]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 12, 16 )
+
+[node name="AbilityShrine" type="Area2D"]
+script = ExtResource( 1 )
+collision_layer = 32
+collision_mask = 2
+monitorable = false
+
+[node name="Light" type="Sprite" parent="."]
+position = Vector2( 0, -26 )
+material = SubResource( 1 )
+modulate = Color( 1, 0.75, 0.4, 0.28 )
+scale = Vector2( 0.6, 0.6 )
+texture = ExtResource( 2 )
+
+[node name="Pedestal" type="Sprite" parent="."]
+position = Vector2( 0, -8 )
+texture = ExtResource( 3 )
+
+[node name="Sprite" type="AnimatedSprite" parent="."]
+position = Vector2( 0, -26 )
+frames = ExtResource( 4 )
+playing = true
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+position = Vector2( 0, -26 )
+amount = 12
+lifetime = 1.5
+emission_shape = 1
+emission_sphere_radius = 10
+gravity = Vector2( 0, -15 )
+initial_velocity = 4
+scale_amount = 1.5
+color = Color( 1, 0.85, 0.4, 0.9 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 0, -16 )
+shape = SubResource( 2 )
+

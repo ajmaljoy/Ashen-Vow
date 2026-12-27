@@ -1,0 +1,244 @@
+[gd_scene load_steps=18 format=2]
+
+[ext_resource path="res://Scripts/UI/EndGameScene.gd" type="Script" id=1]
+[ext_resource path="res://Assets/Backgrounds/bg_forge_0.png" type="Texture" id=2]
+[ext_resource path="res://Assets/Backgrounds/bg_forge_1.png" type="Texture" id=3]
+[ext_resource path="res://Assets/Backgrounds/bg_forge_2.png" type="Texture" id=4]
+[ext_resource path="res://Assets/Sprites/FX/glow.png" type="Texture" id=5]
+[ext_resource path="res://Resources/SpriteFrames/shard_ember.tres" type="SpriteFrames" id=6]
+[ext_resource path="res://Resources/SpriteFrames/shard_root.tres" type="SpriteFrames" id=7]
+[ext_resource path="res://Resources/SpriteFrames/shard_tide.tres" type="SpriteFrames" id=8]
+[ext_resource path="res://Resources/SpriteFrames/shard_stone.tres" type="SpriteFrames" id=9]
+[ext_resource path="res://Resources/SpriteFrames/shard_gale.tres" type="SpriteFrames" id=10]
+[ext_resource path="res://Resources/SpriteFrames/shard_forge.tres" type="SpriteFrames" id=11]
+[ext_resource path="res://Resources/Fonts/title_big.tres" type="DynamicFont" id=12]
+[ext_resource path="res://Resources/Fonts/title_outline.tres" type="DynamicFont" id=13]
+[ext_resource path="res://Resources/Fonts/title.tres" type="DynamicFont" id=14]
+[ext_resource path="res://Resources/Fonts/ui.tres" type="DynamicFont" id=15]
+[ext_resource path="res://Scenes/UI/DialogueBox.tscn" type="PackedScene" id=16]
+
+[sub_resource type="CanvasItemMaterial" id=1]
+blend_mode = 1
+
+[node name="EndGameScene" type="Control"]
+anchor_right = 1
+anchor_bottom = 1
+script = ExtResource( 1 )
+
+[node name="L0" type="TextureRect" parent="."]
+margin_right = 640
+margin_bottom = 360
+mouse_filter = 2
+texture = ExtResource( 2 )
+
+[node name="L1" type="TextureRect" parent="."]
+margin_right = 640
+margin_bottom = 360
+mouse_filter = 2
+texture = ExtResource( 3 )
+
+[node name="L2" type="TextureRect" parent="."]
+margin_right = 640
+margin_bottom = 360
+mouse_filter = 2
+texture = ExtResource( 4 )
+
+[node name="Embers" type="CPUParticles2D" parent="."]
+position = Vector2( 320, 380 )
+amount = 60
+lifetime = 7
+preprocess = 7
+emission_shape = 2
+emission_rect_extents = Vector2( 340, 4 )
+direction = Vector2( 0, -1 )
+spread = 20
+gravity = Vector2( 0, 0 )
+initial_velocity = 28
+initial_velocity_random = 0.6
+scale_amount = 2
+scale_amount_random = 0.5
+color = Color( 1, 0.8, 0.3, 0.8 )
+angular_velocity = 0
+
+[node name="Forge" type="Node2D" parent="."]
+position = Vector2( 320, 140 )
+
+[node name="Light" type="Sprite" parent="Forge"]
+material = SubResource( 1 )
+modulate = Color( 1, 0.7, 0.3, 0.6 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 5 )
+
+[node name="Shards" type="Node2D" parent="Forge"]
+
+[node name="Ember" type="AnimatedSprite" parent="Forge/Shards"]
+scale = Vector2( 2, 2 )
+frames = ExtResource( 6 )
+playing = true
+
+[node name="Root" type="AnimatedSprite" parent="Forge/Shards"]
+scale = Vector2( 2, 2 )
+frames = ExtResource( 7 )
+playing = true
+
+[node name="Tide" type="AnimatedSprite" parent="Forge/Shards"]
+scale = Vector2( 2, 2 )
+frames = ExtResource( 8 )
+playing = true
+
+[node name="Stone" type="AnimatedSprite" parent="Forge/Shards"]
+scale = Vector2( 2, 2 )
+frames = ExtResource( 9 )
+playing = true
+
+[node name="Gale" type="AnimatedSprite" parent="Forge/Shards"]
+scale = Vector2( 2, 2 )
+frames = ExtResource( 10 )
+playing = true
+
+[node name="Forge" type="AnimatedSprite" parent="Forge/Shards"]
+scale = Vector2( 2, 2 )
+frames = ExtResource( 11 )
+playing = true
+
+[node name="Heart" type="AnimatedSprite" parent="Forge"]
+scale = Vector2( 1, 1 )
+frames = ExtResource( 11 )
+playing = true
+
+[node name="Glow" type="CPUParticles2D" parent="Forge"]
+emitting = false
+amount = 60
+lifetime = 2
+emission_shape = 1
+emission_sphere_radius = 10
+spread = 180
+gravity = Vector2( 0, -20 )
+initial_velocity = 40
+initial_velocity_random = 0.6
+scale_amount = 2
+color = Color( 1, 0.8, 0.4, 0.9 )
+
+[node name="Title" type="Label" parent="."]
+text = "A KINGDOM FORGED AGAIN"
+align = 1
+valign = 0
+custom_fonts/font = ExtResource( 12 )
+custom_colors/font_color = Color( 1, 0.815686, 0.439216, 1 )
+mouse_filter = 2
+margin_left = 0
+margin_top = 236
+margin_right = 640
+margin_bottom = 276
+
+[node name="Results" type="Panel" parent="."]
+margin_left = 300
+margin_top = 50
+margin_right = 620
+margin_bottom = 280
+
+[node name="Head" type="Label" parent="Results"]
+text = "THE FORGE BURNS AGAIN"
+align = 1
+valign = 0
+custom_fonts/font = ExtResource( 13 )
+custom_colors/font_color = Color( 1, 0.690196, 0.439216, 1 )
+mouse_filter = 2
+margin_left = 0
+margin_top = 10
+margin_right = 320
+margin_bottom = 26
+
+[node name="Rank" type="Label" parent="Results"]
+text = "RANK"
+align = 1
+valign = 0
+custom_fonts/font = ExtResource( 14 )
+custom_colors/font_color = Color( 1, 0.815686, 0.25098, 1 )
+mouse_filter = 2
+margin_left = 0
+margin_top = 34
+margin_right = 320
+margin_bottom = 50
+
+[node name="Stats" type="Label" parent="Results"]
+text = ""
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 15 )
+custom_colors/font_color = Color( 0.909804, 0.862745, 0.815686, 1 )
+mouse_filter = 2
+margin_left = 30
+margin_top = 62
+margin_right = 290
+margin_bottom = 222
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+margin_left = 300
+margin_top = 292
+margin_right = 620
+margin_bottom = 316
+custom_constants/separation = 8
+alignment = 1
+
+[node name="Rewards" type="Button" parent="Buttons"]
+text = "REWARDS"
+rect_min_size = Vector2( 98, 24 )
+
+[node name="Credits" type="Button" parent="Buttons"]
+text = "CREDITS"
+rect_min_size = Vector2( 98, 24 )
+
+[node name="Menu" type="Button" parent="Buttons"]
+text = "MAIN MENU"
+rect_min_size = Vector2( 98, 24 )
+
+[node name="Credits" type="Label" parent="."]
+text = "ASHEN VOW
+
+
+A KINGDOM FORGED AGAIN
+
+
+DESIGN, CODE, ART & AUDIO
+Anurag Rasal
+Ahmad Amarkhil
+Ajmal Joy
+
+
+THE WARDENS
+Warden of Ember
+Warden of Root
+Warden of Tide
+Warden of Stone
+Warden of Gale
+Warden of the Forge-Heart
+
+
+MADE WITH
+Godot Engine 3.5 (MIT licence)
+
+FONTS
+Alagard & Romulus by Hewett Tsoi
+
+ALL ART, MUSIC AND SOUND
+Original work by the team
+
+
+COMP706 GAME DEVELOPMENT
+Wintec
+
+
+Thank you for playing."
+align = 1
+valign = 0
+custom_fonts/font = ExtResource( 13 )
+custom_colors/font_color = Color( 0.956863, 0.92549, 0.878431, 1 )
+mouse_filter = 2
+margin_left = 0
+margin_top = 360
+margin_right = 640
+margin_bottom = 1260
+
+[node name="DialogueBox" parent="." instance=ExtResource( 16 )]
+

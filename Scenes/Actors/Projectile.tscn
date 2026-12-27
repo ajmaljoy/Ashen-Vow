@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://Scripts/Actors/Projectile.gd" type="Script" id=1]
+[ext_resource path="res://Resources/SpriteFrames/ember_proj.tres" type="SpriteFrames" id=2]
+
+[sub_resource type="CircleShape2D" id=1]
+radius = 4
+
+[node name="Projectile" type="Area2D"]
+script = ExtResource( 1 )
+collision_layer = 16
+collision_mask = 3
+
+[node name="Sprite" type="AnimatedSprite" parent="."]
+frames = ExtResource( 2 )
+playing = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource( 1 )
+

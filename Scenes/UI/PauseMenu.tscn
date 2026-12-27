@@ -1,0 +1,869 @@
+[gd_scene load_steps=15 format=2]
+
+[ext_resource path="res://Scripts/UI/PauseMenu.gd" type="Script" id=1]
+[ext_resource path="res://Resources/Fonts/title_outline.tres" type="DynamicFont" id=2]
+[ext_resource path="res://Resources/Fonts/title_big.tres" type="DynamicFont" id=3]
+[ext_resource path="res://Resources/Fonts/ui.tres" type="DynamicFont" id=4]
+[ext_resource path="res://Assets/Sprites/UI/star_empty.png" type="Texture" id=5]
+[ext_resource path="res://Resources/Fonts/title.tres" type="DynamicFont" id=6]
+[ext_resource path="res://Assets/Sprites/Props/shard_ember.png" type="Texture" id=7]
+[ext_resource path="res://Assets/Sprites/UI/icon_firestrike.png" type="Texture" id=8]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 7 )
+region = Rect2( 0, 0, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=2]
+atlas = ExtResource( 7 )
+region = Rect2( 0, 0, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=3]
+atlas = ExtResource( 7 )
+region = Rect2( 0, 0, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=4]
+atlas = ExtResource( 7 )
+region = Rect2( 0, 0, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=5]
+atlas = ExtResource( 7 )
+region = Rect2( 0, 0, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=6]
+atlas = ExtResource( 7 )
+region = Rect2( 0, 0, 16, 16 )
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 30
+script = ExtResource( 1 )
+
+[node name="Root" type="Control" parent="."]
+anchor_right = 1
+anchor_bottom = 1
+
+[node name="Dim" type="ColorRect" parent="Root"]
+color = Color( 0.03, 0.01, 0.03, 0.7 )
+anchor_right = 1
+anchor_bottom = 1
+
+[node name="PausePanel" type="Panel" parent="Root"]
+margin_left = 220
+margin_top = 70
+margin_right = 420
+margin_bottom = 280
+
+[node name="Title" type="Label" parent="Root/PausePanel"]
+text = "PAUSED"
+align = 1
+valign = 0
+custom_fonts/font = ExtResource( 2 )
+custom_colors/font_color = Color( 1, 0.690196, 0.439216, 1 )
+mouse_filter = 2
+margin_left = 0
+margin_top = 10
+margin_right = 200
+margin_bottom = 30
+
+[node name="VBox" type="VBoxContainer" parent="Root/PausePanel"]
+margin_left = 20
+margin_top = 40
+margin_right = 180
+margin_bottom = 200
+custom_constants/separation = 6
+
+[node name="Resume" type="Button" parent="Root/PausePanel/VBox"]
+text = "RESUME"
+rect_min_size = Vector2( 0, 24 )
+align = 0
+
+[node name="Inventory" type="Button" parent="Root/PausePanel/VBox"]
+text = "INVENTORY"
+rect_min_size = Vector2( 0, 24 )
+align = 0
+
+[node name="Restart" type="Button" parent="Root/PausePanel/VBox"]
+text = "RETRY CHECKPOINT"
+rect_min_size = Vector2( 0, 24 )
+align = 0
+
+[node name="Help" type="Button" parent="Root/PausePanel/VBox"]
+text = "CONTROLS"
+rect_min_size = Vector2( 0, 24 )
+align = 0
+
+[node name="Menu" type="Button" parent="Root/PausePanel/VBox"]
+text = "MAIN MENU"
+rect_min_size = Vector2( 0, 24 )
+align = 0
+
+[node name="Inventory" type="Panel" parent="Root"]
+margin_left = 30
+margin_top = 34
+margin_right = 610
+margin_bottom = 326
+
+[node name="Header" type="Label" parent="Root/Inventory"]
+text = "INVENTORY"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 3 )
+custom_colors/font_color = Color( 0.956863, 0.92549, 0.878431, 1 )
+mouse_filter = 2
+margin_left = 12
+margin_top = 4
+margin_right = 172
+margin_bottom = 38
+
+[node name="Tabs" type="HBoxContainer" parent="Root/Inventory"]
+margin_left = 186
+margin_top = 10
+margin_right = 500
+margin_bottom = 32
+custom_constants/separation = 4
+
+[node name="Map" type="Button" parent="Root/Inventory/Tabs"]
+text = "Map"
+toggle_mode = true
+rect_min_size = Vector2( 72, 22 )
+
+[node name="Fragments" type="Button" parent="Root/Inventory/Tabs"]
+text = "Fragments"
+toggle_mode = true
+rect_min_size = Vector2( 72, 22 )
+
+[node name="Abilities" type="Button" parent="Root/Inventory/Tabs"]
+text = "Abilities"
+toggle_mode = true
+rect_min_size = Vector2( 72, 22 )
+
+[node name="Settings" type="Button" parent="Root/Inventory/Tabs"]
+text = "Settings"
+toggle_mode = true
+rect_min_size = Vector2( 72, 22 )
+
+[node name="Close" type="Label" parent="Root/Inventory"]
+text = "[TAB] CLOSE"
+align = 2
+valign = 0
+custom_fonts/font = ExtResource( 4 )
+custom_colors/font_color = Color( 0.541176, 0.478431, 0.501961, 1 )
+mouse_filter = 2
+margin_left = 500
+margin_top = 14
+margin_right = 574
+margin_bottom = 30
+
+[node name="Line" type="ColorRect" parent="Root/Inventory"]
+color = Color( 0.415686, 0.290196, 0.227451, 1 )
+margin_left = 8
+margin_top = 40
+margin_right = 572
+margin_bottom = 41
+
+[node name="Pages" type="Control" parent="Root/Inventory"]
+margin_left = 10
+margin_top = 48
+margin_right = 570
+margin_bottom = 284
+
+[node name="Map" type="Control" parent="Root/Inventory/Pages"]
+margin_left = 0
+margin_top = 0
+margin_right = 560
+margin_bottom = 236
+
+[node name="List" type="VBoxContainer" parent="Root/Inventory/Pages/Map"]
+margin_right = 560
+margin_bottom = 190
+custom_constants/separation = 6
+
+[node name="Row0" type="HBoxContainer" parent="Root/Inventory/Pages/Map/List"]
+rect_min_size = Vector2( 0, 22 )
+
+[node name="Name" type="Label" parent="Root/Inventory/Pages/Map/List/Row0"]
+text = "level"
+size_flags_horizontal = 3
+custom_fonts/font = ExtResource( 4 )
+
+[node name="Stars" type="HBoxContainer" parent="Root/Inventory/Pages/Map/List/Row0"]
+custom_constants/separation = 2
+
+[node name="S0" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row0/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="S1" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row0/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="S2" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row0/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="Row1" type="HBoxContainer" parent="Root/Inventory/Pages/Map/List"]
+rect_min_size = Vector2( 0, 22 )
+
+[node name="Name" type="Label" parent="Root/Inventory/Pages/Map/List/Row1"]
+text = "level"
+size_flags_horizontal = 3
+custom_fonts/font = ExtResource( 4 )
+
+[node name="Stars" type="HBoxContainer" parent="Root/Inventory/Pages/Map/List/Row1"]
+custom_constants/separation = 2
+
+[node name="S0" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row1/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="S1" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row1/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="S2" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row1/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="Row2" type="HBoxContainer" parent="Root/Inventory/Pages/Map/List"]
+rect_min_size = Vector2( 0, 22 )
+
+[node name="Name" type="Label" parent="Root/Inventory/Pages/Map/List/Row2"]
+text = "level"
+size_flags_horizontal = 3
+custom_fonts/font = ExtResource( 4 )
+
+[node name="Stars" type="HBoxContainer" parent="Root/Inventory/Pages/Map/List/Row2"]
+custom_constants/separation = 2
+
+[node name="S0" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row2/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="S1" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row2/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="S2" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row2/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="Row3" type="HBoxContainer" parent="Root/Inventory/Pages/Map/List"]
+rect_min_size = Vector2( 0, 22 )
+
+[node name="Name" type="Label" parent="Root/Inventory/Pages/Map/List/Row3"]
+text = "level"
+size_flags_horizontal = 3
+custom_fonts/font = ExtResource( 4 )
+
+[node name="Stars" type="HBoxContainer" parent="Root/Inventory/Pages/Map/List/Row3"]
+custom_constants/separation = 2
+
+[node name="S0" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row3/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="S1" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row3/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="S2" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row3/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="Row4" type="HBoxContainer" parent="Root/Inventory/Pages/Map/List"]
+rect_min_size = Vector2( 0, 22 )
+
+[node name="Name" type="Label" parent="Root/Inventory/Pages/Map/List/Row4"]
+text = "level"
+size_flags_horizontal = 3
+custom_fonts/font = ExtResource( 4 )
+
+[node name="Stars" type="HBoxContainer" parent="Root/Inventory/Pages/Map/List/Row4"]
+custom_constants/separation = 2
+
+[node name="S0" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row4/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="S1" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row4/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="S2" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row4/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="Row5" type="HBoxContainer" parent="Root/Inventory/Pages/Map/List"]
+rect_min_size = Vector2( 0, 22 )
+
+[node name="Name" type="Label" parent="Root/Inventory/Pages/Map/List/Row5"]
+text = "level"
+size_flags_horizontal = 3
+custom_fonts/font = ExtResource( 4 )
+
+[node name="Stars" type="HBoxContainer" parent="Root/Inventory/Pages/Map/List/Row5"]
+custom_constants/separation = 2
+
+[node name="S0" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row5/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="S1" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row5/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="S2" type="TextureRect" parent="Root/Inventory/Pages/Map/List/Row5/Stars"]
+rect_min_size = Vector2( 16, 16 )
+expand = true
+stretch_mode = 6
+texture = ExtResource( 5 )
+
+[node name="Stats" type="Label" parent="Root/Inventory/Pages/Map"]
+text = ""
+align = 1
+valign = 0
+custom_fonts/font = ExtResource( 4 )
+custom_colors/font_color = Color( 1, 0.823529, 0.541176, 1 )
+mouse_filter = 2
+margin_left = 0
+margin_top = 206
+margin_right = 560
+margin_bottom = 226
+
+[node name="Fragments" type="Control" parent="Root/Inventory/Pages"]
+margin_left = 0
+margin_top = 0
+margin_right = 560
+margin_bottom = 236
+
+[node name="Left" type="Panel" parent="Root/Inventory/Pages/Fragments"]
+margin_left = 0
+margin_top = 0
+margin_right = 300
+margin_bottom = 236
+
+[node name="Title" type="Label" parent="Root/Inventory/Pages/Fragments/Left"]
+text = "Fragments (0/6)"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 6 )
+custom_colors/font_color = Color( 0.956863, 0.92549, 0.878431, 1 )
+mouse_filter = 2
+margin_left = 12
+margin_top = 10
+margin_right = 282
+margin_bottom = 26
+
+[node name="Slots" type="HBoxContainer" parent="Root/Inventory/Pages/Fragments/Left"]
+margin_left = 12
+margin_top = 40
+margin_right = 290
+margin_bottom = 80
+custom_constants/separation = 8
+
+[node name="Slot0" type="Panel" parent="Root/Inventory/Pages/Fragments/Left/Slots"]
+rect_min_size = Vector2( 38, 38 )
+
+[node name="Icon" type="TextureRect" parent="Root/Inventory/Pages/Fragments/Left/Slots/Slot0"]
+texture = SubResource( 1 )
+expand = true
+stretch_mode = 6
+mouse_filter = 2
+margin_left = 3
+margin_top = 3
+margin_right = 35
+margin_bottom = 35
+
+[node name="Slot1" type="Panel" parent="Root/Inventory/Pages/Fragments/Left/Slots"]
+rect_min_size = Vector2( 38, 38 )
+
+[node name="Icon" type="TextureRect" parent="Root/Inventory/Pages/Fragments/Left/Slots/Slot1"]
+texture = SubResource( 2 )
+expand = true
+stretch_mode = 6
+mouse_filter = 2
+margin_left = 3
+margin_top = 3
+margin_right = 35
+margin_bottom = 35
+
+[node name="Slot2" type="Panel" parent="Root/Inventory/Pages/Fragments/Left/Slots"]
+rect_min_size = Vector2( 38, 38 )
+
+[node name="Icon" type="TextureRect" parent="Root/Inventory/Pages/Fragments/Left/Slots/Slot2"]
+texture = SubResource( 3 )
+expand = true
+stretch_mode = 6
+mouse_filter = 2
+margin_left = 3
+margin_top = 3
+margin_right = 35
+margin_bottom = 35
+
+[node name="Slot3" type="Panel" parent="Root/Inventory/Pages/Fragments/Left/Slots"]
+rect_min_size = Vector2( 38, 38 )
+
+[node name="Icon" type="TextureRect" parent="Root/Inventory/Pages/Fragments/Left/Slots/Slot3"]
+texture = SubResource( 4 )
+expand = true
+stretch_mode = 6
+mouse_filter = 2
+margin_left = 3
+margin_top = 3
+margin_right = 35
+margin_bottom = 35
+
+[node name="Slot4" type="Panel" parent="Root/Inventory/Pages/Fragments/Left/Slots"]
+rect_min_size = Vector2( 38, 38 )
+
+[node name="Icon" type="TextureRect" parent="Root/Inventory/Pages/Fragments/Left/Slots/Slot4"]
+texture = SubResource( 5 )
+expand = true
+stretch_mode = 6
+mouse_filter = 2
+margin_left = 3
+margin_top = 3
+margin_right = 35
+margin_bottom = 35
+
+[node name="Slot5" type="Panel" parent="Root/Inventory/Pages/Fragments/Left/Slots"]
+rect_min_size = Vector2( 38, 38 )
+
+[node name="Icon" type="TextureRect" parent="Root/Inventory/Pages/Fragments/Left/Slots/Slot5"]
+texture = SubResource( 6 )
+expand = true
+stretch_mode = 6
+mouse_filter = 2
+margin_left = 3
+margin_top = 3
+margin_right = 35
+margin_bottom = 35
+
+[node name="Hint" type="Label" parent="Root/Inventory/Pages/Fragments/Left"]
+text = ""
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 4 )
+custom_colors/font_color = Color( 0.784314, 0.721569, 0.690196, 1 )
+autowrap = true
+rect_min_size = Vector2( 276, 0 )
+mouse_filter = 2
+margin_left = 12
+margin_top = 96
+margin_right = 288
+margin_bottom = 156
+
+[node name="Lore" type="Label" parent="Root/Inventory/Pages/Fragments/Left"]
+text = "Six shards, six Wardens. Reclaim them all to reforge the heart of Emberhold."
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 4 )
+custom_colors/font_color = Color( 0.541176, 0.478431, 0.501961, 1 )
+autowrap = true
+rect_min_size = Vector2( 276, 0 )
+mouse_filter = 2
+margin_left = 12
+margin_top = 160
+margin_right = 288
+margin_bottom = 230
+
+[node name="Right" type="Panel" parent="Root/Inventory/Pages/Fragments"]
+margin_left = 310
+margin_top = 0
+margin_right = 560
+margin_bottom = 236
+
+[node name="Head" type="Label" parent="Root/Inventory/Pages/Fragments/Right"]
+text = "Current Ability"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 6 )
+custom_colors/font_color = Color( 0.956863, 0.92549, 0.878431, 1 )
+mouse_filter = 2
+margin_left = 12
+margin_top = 10
+margin_right = 238
+margin_bottom = 26
+
+[node name="Icon" type="TextureRect" parent="Root/Inventory/Pages/Fragments/Right"]
+texture = ExtResource( 8 )
+expand = true
+stretch_mode = 6
+mouse_filter = 2
+margin_left = 12
+margin_top = 36
+margin_right = 52
+margin_bottom = 76
+
+[node name="Name" type="Label" parent="Root/Inventory/Pages/Fragments/Right"]
+text = "Fire Strike"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 2 )
+custom_colors/font_color = Color( 1, 0.690196, 0.439216, 1 )
+mouse_filter = 2
+margin_left = 62
+margin_top = 48
+margin_right = 242
+margin_bottom = 64
+
+[node name="Desc" type="Label" parent="Root/Inventory/Pages/Fragments/Right"]
+text = ""
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 4 )
+custom_colors/font_color = Color( 0.909804, 0.862745, 0.815686, 1 )
+autowrap = true
+rect_min_size = Vector2( 226, 0 )
+mouse_filter = 2
+margin_left = 12
+margin_top = 88
+margin_right = 238
+margin_bottom = 188
+
+[node name="Abilities" type="Control" parent="Root/Inventory/Pages"]
+margin_left = 0
+margin_top = 0
+margin_right = 560
+margin_bottom = 236
+
+[node name="List" type="VBoxContainer" parent="Root/Inventory/Pages/Abilities"]
+margin_right = 560
+margin_bottom = 236
+custom_constants/separation = 4
+
+[node name="Row0" type="HBoxContainer" parent="Root/Inventory/Pages/Abilities/List"]
+rect_min_size = Vector2( 0, 28 )
+custom_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Root/Inventory/Pages/Abilities/List/Row0"]
+rect_min_size = Vector2( 24, 24 )
+expand = true
+stretch_mode = 6
+size_flags_vertical = 4
+
+[node name="Name" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row0"]
+rect_min_size = Vector2( 100, 0 )
+size_flags_vertical = 4
+custom_fonts/font = ExtResource( 6 )
+
+[node name="Key" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row0"]
+rect_min_size = Vector2( 130, 0 )
+size_flags_vertical = 4
+custom_colors/font_color = Color( 1, 0.690196, 0.439216, 1 )
+
+[node name="Desc" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row0"]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+autowrap = true
+custom_colors/font_color = Color( 0.784314, 0.721569, 0.690196, 1 )
+
+[node name="Row1" type="HBoxContainer" parent="Root/Inventory/Pages/Abilities/List"]
+rect_min_size = Vector2( 0, 28 )
+custom_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Root/Inventory/Pages/Abilities/List/Row1"]
+rect_min_size = Vector2( 24, 24 )
+expand = true
+stretch_mode = 6
+size_flags_vertical = 4
+
+[node name="Name" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row1"]
+rect_min_size = Vector2( 100, 0 )
+size_flags_vertical = 4
+custom_fonts/font = ExtResource( 6 )
+
+[node name="Key" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row1"]
+rect_min_size = Vector2( 130, 0 )
+size_flags_vertical = 4
+custom_colors/font_color = Color( 1, 0.690196, 0.439216, 1 )
+
+[node name="Desc" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row1"]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+autowrap = true
+custom_colors/font_color = Color( 0.784314, 0.721569, 0.690196, 1 )
+
+[node name="Row2" type="HBoxContainer" parent="Root/Inventory/Pages/Abilities/List"]
+rect_min_size = Vector2( 0, 28 )
+custom_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Root/Inventory/Pages/Abilities/List/Row2"]
+rect_min_size = Vector2( 24, 24 )
+expand = true
+stretch_mode = 6
+size_flags_vertical = 4
+
+[node name="Name" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row2"]
+rect_min_size = Vector2( 100, 0 )
+size_flags_vertical = 4
+custom_fonts/font = ExtResource( 6 )
+
+[node name="Key" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row2"]
+rect_min_size = Vector2( 130, 0 )
+size_flags_vertical = 4
+custom_colors/font_color = Color( 1, 0.690196, 0.439216, 1 )
+
+[node name="Desc" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row2"]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+autowrap = true
+custom_colors/font_color = Color( 0.784314, 0.721569, 0.690196, 1 )
+
+[node name="Row3" type="HBoxContainer" parent="Root/Inventory/Pages/Abilities/List"]
+rect_min_size = Vector2( 0, 28 )
+custom_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Root/Inventory/Pages/Abilities/List/Row3"]
+rect_min_size = Vector2( 24, 24 )
+expand = true
+stretch_mode = 6
+size_flags_vertical = 4
+
+[node name="Name" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row3"]
+rect_min_size = Vector2( 100, 0 )
+size_flags_vertical = 4
+custom_fonts/font = ExtResource( 6 )
+
+[node name="Key" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row3"]
+rect_min_size = Vector2( 130, 0 )
+size_flags_vertical = 4
+custom_colors/font_color = Color( 1, 0.690196, 0.439216, 1 )
+
+[node name="Desc" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row3"]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+autowrap = true
+custom_colors/font_color = Color( 0.784314, 0.721569, 0.690196, 1 )
+
+[node name="Row4" type="HBoxContainer" parent="Root/Inventory/Pages/Abilities/List"]
+rect_min_size = Vector2( 0, 28 )
+custom_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Root/Inventory/Pages/Abilities/List/Row4"]
+rect_min_size = Vector2( 24, 24 )
+expand = true
+stretch_mode = 6
+size_flags_vertical = 4
+
+[node name="Name" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row4"]
+rect_min_size = Vector2( 100, 0 )
+size_flags_vertical = 4
+custom_fonts/font = ExtResource( 6 )
+
+[node name="Key" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row4"]
+rect_min_size = Vector2( 130, 0 )
+size_flags_vertical = 4
+custom_colors/font_color = Color( 1, 0.690196, 0.439216, 1 )
+
+[node name="Desc" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row4"]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+autowrap = true
+custom_colors/font_color = Color( 0.784314, 0.721569, 0.690196, 1 )
+
+[node name="Row5" type="HBoxContainer" parent="Root/Inventory/Pages/Abilities/List"]
+rect_min_size = Vector2( 0, 28 )
+custom_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Root/Inventory/Pages/Abilities/List/Row5"]
+rect_min_size = Vector2( 24, 24 )
+expand = true
+stretch_mode = 6
+size_flags_vertical = 4
+
+[node name="Name" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row5"]
+rect_min_size = Vector2( 100, 0 )
+size_flags_vertical = 4
+custom_fonts/font = ExtResource( 6 )
+
+[node name="Key" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row5"]
+rect_min_size = Vector2( 130, 0 )
+size_flags_vertical = 4
+custom_colors/font_color = Color( 1, 0.690196, 0.439216, 1 )
+
+[node name="Desc" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row5"]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+autowrap = true
+custom_colors/font_color = Color( 0.784314, 0.721569, 0.690196, 1 )
+
+[node name="Row6" type="HBoxContainer" parent="Root/Inventory/Pages/Abilities/List"]
+rect_min_size = Vector2( 0, 28 )
+custom_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Root/Inventory/Pages/Abilities/List/Row6"]
+rect_min_size = Vector2( 24, 24 )
+expand = true
+stretch_mode = 6
+size_flags_vertical = 4
+
+[node name="Name" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row6"]
+rect_min_size = Vector2( 100, 0 )
+size_flags_vertical = 4
+custom_fonts/font = ExtResource( 6 )
+
+[node name="Key" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row6"]
+rect_min_size = Vector2( 130, 0 )
+size_flags_vertical = 4
+custom_colors/font_color = Color( 1, 0.690196, 0.439216, 1 )
+
+[node name="Desc" type="Label" parent="Root/Inventory/Pages/Abilities/List/Row6"]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+autowrap = true
+custom_colors/font_color = Color( 0.784314, 0.721569, 0.690196, 1 )
+
+[node name="Settings" type="Control" parent="Root/Inventory/Pages"]
+margin_left = 0
+margin_top = 0
+margin_right = 560
+margin_bottom = 236
+
+[node name="MusicL" type="Label" parent="Root/Inventory/Pages/Settings"]
+text = "Music volume"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 4 )
+mouse_filter = 2
+margin_left = 40
+margin_top = 30
+margin_right = 160
+margin_bottom = 46
+
+[node name="Music" type="HSlider" parent="Root/Inventory/Pages/Settings"]
+value = 80
+margin_left = 180
+margin_top = 30
+margin_right = 420
+margin_bottom = 46
+
+[node name="SFXL" type="Label" parent="Root/Inventory/Pages/Settings"]
+text = "Sound effects"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 4 )
+mouse_filter = 2
+margin_left = 40
+margin_top = 64
+margin_right = 160
+margin_bottom = 80
+
+[node name="SFX" type="HSlider" parent="Root/Inventory/Pages/Settings"]
+value = 90
+margin_left = 180
+margin_top = 64
+margin_right = 420
+margin_bottom = 80
+
+[node name="FullL" type="Label" parent="Root/Inventory/Pages/Settings"]
+text = "Fullscreen"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 4 )
+mouse_filter = 2
+margin_left = 40
+margin_top = 98
+margin_right = 160
+margin_bottom = 114
+
+[node name="Fullscreen" type="CheckBox" parent="Root/Inventory/Pages/Settings"]
+text = ""
+margin_left = 176
+margin_top = 94
+margin_right = 276
+margin_bottom = 118
+
+[node name="Note" type="Label" parent="Root/Inventory/Pages/Settings"]
+text = "Settings are saved automatically. Gamepads are supported: A jump, X attack, Y fire strike, RB dash, LB shield break, Start pause."
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 4 )
+custom_colors/font_color = Color( 0.541176, 0.478431, 0.501961, 1 )
+autowrap = true
+rect_min_size = Vector2( 480, 0 )
+mouse_filter = 2
+margin_left = 40
+margin_top = 150
+margin_right = 520
+margin_bottom = 210
+
+[node name="HelpPanel" type="Panel" parent="Root"]
+margin_left = 110
+margin_top = 40
+margin_right = 530
+margin_bottom = 320
+
+[node name="Title" type="Label" parent="Root/HelpPanel"]
+text = "CONTROLS"
+align = 1
+valign = 0
+custom_fonts/font = ExtResource( 2 )
+custom_colors/font_color = Color( 1, 0.690196, 0.439216, 1 )
+mouse_filter = 2
+margin_left = 0
+margin_top = 8
+margin_right = 420
+margin_bottom = 28
+
+[node name="Text" type="Label" parent="Root/HelpPanel"]
+text = "Move ........ A / D  or  Arrow keys
+Jump ........ Space (again in air = double jump)
+Attack ...... J  or  Left Click
+Dash ........ Shift
+Fire Strike . K  or  Right Click
+Climb ....... W / Up on vines
+Swim ........ Space / W in water
+Shield Break  Q
+Wind Gust ... Hold Space while falling
+Talk ........ E / Enter      Inventory  Tab / I"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 4 )
+custom_colors/font_color = Color( 0.909804, 0.862745, 0.815686, 1 )
+mouse_filter = 2
+margin_left = 20
+margin_top = 34
+margin_right = 400
+margin_bottom = 234
+
+[node name="Back" type="Button" parent="Root/HelpPanel"]
+text = "BACK"
+margin_left = 160
+margin_top = 244
+margin_right = 260
+margin_bottom = 268
+

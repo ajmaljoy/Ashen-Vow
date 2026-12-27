@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://Scripts/Objects/Breakable.gd" type="Script" id=1]
+[ext_resource path="res://Assets/Tiles/tiles_gale.png" type="Texture" id=2]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 2 )
+region = Rect2( 16, 16, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=2]
+atlas = ExtResource( 2 )
+region = Rect2( 16, 16, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=3]
+atlas = ExtResource( 2 )
+region = Rect2( 16, 16, 16, 16 )
+
+[sub_resource type="RectangleShape2D" id=4]
+extents = Vector2( 8, 24 )
+
+[node name="Breakable" type="KinematicBody2D"]
+script = ExtResource( 1 )
+collision_layer = 5
+collision_mask = 0
+
+[node name="Sprite" type="Sprite" parent="."]
+position = Vector2( 0, -8 )
+texture = SubResource( 1 )
+
+[node name="Sprite2" type="Sprite" parent="."]
+position = Vector2( 0, -24 )
+texture = SubResource( 2 )
+
+[node name="Sprite3" type="Sprite" parent="."]
+position = Vector2( 0, -40 )
+texture = SubResource( 3 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 0, -24 )
+shape = SubResource( 4 )
+
+[node name="Particles" type="CPUParticles2D" parent="."]
+position = Vector2( 0, -24 )
+emitting = false
+amount = 24
+lifetime = 0.8
+one_shot = true
+explosiveness = 1
+emission_shape = 2
+emission_rect_extents = Vector2( 8, 22 )
+spread = 180
+gravity = Vector2( 0, 500 )
+initial_velocity = 120
+initial_velocity_random = 0.5
+scale_amount = 3
+color = Color( 0.55, 0.5, 0.5, 1 )
+

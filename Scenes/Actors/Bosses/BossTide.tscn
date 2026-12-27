@@ -1,0 +1,68 @@
+[gd_scene load_steps=11 format=2]
+
+[ext_resource path="res://Scripts/Actors/Boss.gd" type="Script" id=1]
+[ext_resource path="res://Resources/SpriteFrames/tide_proj.tres" type="SpriteFrames" id=2]
+[ext_resource path="res://Scenes/Actors/Enemies/TideFlyer.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Assets/Sprites/FX/glow.png" type="Texture" id=4]
+[ext_resource path="res://Resources/Shaders/flash.shader" type="Shader" id=5]
+[ext_resource path="res://Resources/SpriteFrames/tide_boss.tres" type="SpriteFrames" id=6]
+
+[sub_resource type="ShaderMaterial" id=1]
+resource_local_to_scene = true
+shader = ExtResource( 5 )
+shader_param/flash = 0
+shader_param/flash_color = Color( 1, 1, 1, 1 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 22, 30 )
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 22, 28 )
+
+[sub_resource type="CanvasItemMaterial" id=4]
+blend_mode = 1
+
+[node name="Boss" type="KinematicBody2D"]
+script = ExtResource( 1 )
+collision_layer = 4
+collision_mask = 1
+boss_name = "Warden of Tide"
+max_hp = 18
+patterns = [ "rain", "volley", "charge" ]
+projectile_frames = ExtResource( 2 )
+minion_scene = ExtResource( 3 )
+final_boss = false
+walk_speed = 45
+
+[node name="Shadow" type="Sprite" parent="."]
+modulate = Color( 0, 0, 0, 0.35 )
+scale = Vector2( 1, 0.18 )
+texture = ExtResource( 4 )
+
+[node name="Sprite" type="AnimatedSprite" parent="."]
+material = SubResource( 1 )
+position = Vector2( 0, -39 )
+frames = ExtResource( 6 )
+animation = "idle"
+playing = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 0, -30 )
+shape = SubResource( 2 )
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2( 0, -30 )
+shape = SubResource( 3 )
+
+[node name="CoreGlow" type="Sprite" parent="."]
+position = Vector2( 0, -38 )
+material = SubResource( 4 )
+modulate = Color( 1, 0.6, 0.2, 0.35 )
+scale = Vector2( 1, 1 )
+texture = ExtResource( 4 )
+

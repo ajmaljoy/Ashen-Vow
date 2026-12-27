@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://Scripts/Objects/Portal.gd" type="Script" id=1]
+[ext_resource path="res://Assets/Sprites/FX/glow.png" type="Texture" id=2]
+[ext_resource path="res://Resources/SpriteFrames/portal.tres" type="SpriteFrames" id=3]
+
+[sub_resource type="CanvasItemMaterial" id=1]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 12, 24 )
+
+[node name="Portal" type="Area2D"]
+script = ExtResource( 1 )
+collision_layer = 32
+collision_mask = 2
+monitorable = false
+
+[node name="Light" type="Sprite" parent="."]
+position = Vector2( 0, -32 )
+material = SubResource( 1 )
+modulate = Color( 1, 0.6, 0.3, 0.5 )
+scale = Vector2( 1.6, 1.6 )
+texture = ExtResource( 2 )
+
+[node name="Sprite" type="AnimatedSprite" parent="."]
+position = Vector2( 0, -32 )
+frames = ExtResource( 3 )
+playing = true
+
+[node name="Swirl" type="CPUParticles2D" parent="."]
+position = Vector2( 0, -32 )
+amount = 30
+lifetime = 1
+emission_shape = 1
+emission_sphere_radius = 20
+gravity = Vector2( 0, -20 )
+initial_velocity = 5
+orbit_velocity = 0.8
+scale_amount = 2
+color = Color( 1, 0.85, 0.5, 0.9 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 0, -24 )
+shape = SubResource( 2 )
+

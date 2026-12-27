@@ -1,0 +1,503 @@
+[gd_scene load_steps=16 format=2]
+
+[ext_resource path="res://Scripts/UI/HelpScene.gd" type="Script" id=1]
+[ext_resource path="res://Assets/Backgrounds/bg_stone_0.png" type="Texture" id=2]
+[ext_resource path="res://Assets/Backgrounds/bg_stone_1.png" type="Texture" id=3]
+[ext_resource path="res://Assets/Backgrounds/bg_stone_2.png" type="Texture" id=4]
+[ext_resource path="res://Resources/Fonts/title_big.tres" type="DynamicFont" id=5]
+[ext_resource path="res://Assets/Backgrounds/bg_ember_0.png" type="Texture" id=6]
+[ext_resource path="res://Assets/Sprites/Player/kael_portrait.png" type="Texture" id=7]
+[ext_resource path="res://Assets/Sprites/UI/heart_full.png" type="Texture" id=8]
+[ext_resource path="res://Assets/Sprites/Props/shard_ember.png" type="Texture" id=9]
+[ext_resource path="res://Resources/Fonts/ui.tres" type="DynamicFont" id=10]
+[ext_resource path="res://Assets/Sprites/UI/icon_swim.png" type="Texture" id=11]
+[ext_resource path="res://Resources/Fonts/title_outline.tres" type="DynamicFont" id=12]
+
+[sub_resource type="StyleBoxFlat" id=1]
+content_margin_left = 4
+content_margin_right = 4
+bg_color = Color( 0.847059, 0.8, 0.752941, 1 )
+border_width_bottom = 2
+border_color = Color( 0.541176, 0.478431, 0.501961, 1 )
+
+[sub_resource type="AtlasTexture" id=2]
+atlas = ExtResource( 7 )
+region = Rect2( 10, 0, 46, 46 )
+
+[sub_resource type="AtlasTexture" id=3]
+atlas = ExtResource( 9 )
+region = Rect2( 0, 0, 16, 16 )
+
+[node name="HelpScene" type="Control"]
+anchor_right = 1
+anchor_bottom = 1
+script = ExtResource( 1 )
+
+[node name="L0" type="TextureRect" parent="."]
+margin_right = 640
+margin_bottom = 360
+mouse_filter = 2
+texture = ExtResource( 2 )
+modulate = Color( 0.352941, 0.313725, 0.376471, 1 )
+
+[node name="L1" type="TextureRect" parent="."]
+margin_right = 640
+margin_bottom = 360
+mouse_filter = 2
+texture = ExtResource( 3 )
+modulate = Color( 0.352941, 0.313725, 0.376471, 1 )
+
+[node name="L2" type="TextureRect" parent="."]
+margin_right = 640
+margin_bottom = 360
+mouse_filter = 2
+texture = ExtResource( 4 )
+modulate = Color( 0.352941, 0.313725, 0.376471, 1 )
+
+[node name="Shade" type="ColorRect" parent="."]
+color = Color( 0.05, 0.02, 0.05, 0.55 )
+anchor_right = 1
+anchor_bottom = 1
+
+[node name="Title" type="Label" parent="."]
+text = "HELP"
+align = 1
+valign = 0
+custom_fonts/font = ExtResource( 5 )
+custom_colors/font_color = Color( 0.956863, 0.92549, 0.878431, 1 )
+mouse_filter = 2
+margin_left = 0
+margin_top = 4
+margin_right = 640
+margin_bottom = 38
+
+[node name="Panel" type="Panel" parent="."]
+margin_left = 24
+margin_top = 40
+margin_right = 616
+margin_bottom = 322
+
+[node name="Tabs" type="HBoxContainer" parent="Panel"]
+margin_left = 12
+margin_top = 8
+margin_right = 580
+margin_bottom = 30
+custom_constants/separation = 6
+
+[node name="Controls" type="Button" parent="Panel/Tabs"]
+text = "CONTROLS"
+toggle_mode = true
+rect_min_size = Vector2( 120, 22 )
+
+[node name="Play" type="Button" parent="Panel/Tabs"]
+text = "HOW TO PLAY"
+toggle_mode = true
+rect_min_size = Vector2( 120, 22 )
+
+[node name="Hud" type="Button" parent="Panel/Tabs"]
+text = "HUD GUIDE"
+toggle_mode = true
+rect_min_size = Vector2( 120, 22 )
+
+[node name="Pages" type="Control" parent="Panel"]
+margin_left = 12
+margin_top = 38
+margin_right = 580
+margin_bottom = 274
+
+[node name="Controls" type="Control" parent="Panel/Pages"]
+margin_left = 0
+margin_top = 0
+margin_right = 568
+margin_bottom = 236
+
+[node name="List" type="VBoxContainer" parent="Panel/Pages/Controls"]
+margin_right = 568
+margin_bottom = 236
+custom_constants/separation = 1
+
+[node name="R0" type="HBoxContainer" parent="Panel/Pages/Controls/List"]
+custom_constants/separation = 10
+
+[node name="Key" type="Label" parent="Panel/Pages/Controls/List/R0"]
+text = "A / D  or  LEFT / RIGHT"
+rect_min_size = Vector2( 190, 0 )
+align = 1
+custom_styles/normal = SubResource( 1 )
+custom_colors/font_color = Color( 0.078431, 0.047059, 0.094118, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 0 )
+
+[node name="Desc" type="Label" parent="Panel/Pages/Controls/List/R0"]
+text = "Move"
+
+[node name="R1" type="HBoxContainer" parent="Panel/Pages/Controls/List"]
+custom_constants/separation = 10
+
+[node name="Key" type="Label" parent="Panel/Pages/Controls/List/R1"]
+text = "SPACE"
+rect_min_size = Vector2( 190, 0 )
+align = 1
+custom_styles/normal = SubResource( 1 )
+custom_colors/font_color = Color( 0.078431, 0.047059, 0.094118, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 0 )
+
+[node name="Desc" type="Label" parent="Panel/Pages/Controls/List/R1"]
+text = "Jump  (again in mid-air: double jump)"
+
+[node name="R2" type="HBoxContainer" parent="Panel/Pages/Controls/List"]
+custom_constants/separation = 10
+
+[node name="Key" type="Label" parent="Panel/Pages/Controls/List/R2"]
+text = "J  or  LEFT CLICK"
+rect_min_size = Vector2( 190, 0 )
+align = 1
+custom_styles/normal = SubResource( 1 )
+custom_colors/font_color = Color( 0.078431, 0.047059, 0.094118, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 0 )
+
+[node name="Desc" type="Label" parent="Panel/Pages/Controls/List/R2"]
+text = "Forge Hammer attack"
+
+[node name="R3" type="HBoxContainer" parent="Panel/Pages/Controls/List"]
+custom_constants/separation = 10
+
+[node name="Key" type="Label" parent="Panel/Pages/Controls/List/R3"]
+text = "SHIFT"
+rect_min_size = Vector2( 190, 0 )
+align = 1
+custom_styles/normal = SubResource( 1 )
+custom_colors/font_color = Color( 0.078431, 0.047059, 0.094118, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 0 )
+
+[node name="Desc" type="Label" parent="Panel/Pages/Controls/List/R3"]
+text = "Dash  (invulnerable while dashing)"
+
+[node name="R4" type="HBoxContainer" parent="Panel/Pages/Controls/List"]
+custom_constants/separation = 10
+
+[node name="Key" type="Label" parent="Panel/Pages/Controls/List/R4"]
+text = "K  or  RIGHT CLICK"
+rect_min_size = Vector2( 190, 0 )
+align = 1
+custom_styles/normal = SubResource( 1 )
+custom_colors/font_color = Color( 0.078431, 0.047059, 0.094118, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 0 )
+
+[node name="Desc" type="Label" parent="Panel/Pages/Controls/List/R4"]
+text = "Fire Strike  (ranged flame)"
+
+[node name="R5" type="HBoxContainer" parent="Panel/Pages/Controls/List"]
+custom_constants/separation = 10
+
+[node name="Key" type="Label" parent="Panel/Pages/Controls/List/R5"]
+text = "W / UP on vines"
+rect_min_size = Vector2( 190, 0 )
+align = 1
+custom_styles/normal = SubResource( 1 )
+custom_colors/font_color = Color( 0.078431, 0.047059, 0.094118, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 0 )
+
+[node name="Desc" type="Label" parent="Panel/Pages/Controls/List/R5"]
+text = "Climb"
+
+[node name="R6" type="HBoxContainer" parent="Panel/Pages/Controls/List"]
+custom_constants/separation = 10
+
+[node name="Key" type="Label" parent="Panel/Pages/Controls/List/R6"]
+text = "SPACE / W in water"
+rect_min_size = Vector2( 190, 0 )
+align = 1
+custom_styles/normal = SubResource( 1 )
+custom_colors/font_color = Color( 0.078431, 0.047059, 0.094118, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 0 )
+
+[node name="Desc" type="Label" parent="Panel/Pages/Controls/List/R6"]
+text = "Swim upward"
+
+[node name="R7" type="HBoxContainer" parent="Panel/Pages/Controls/List"]
+custom_constants/separation = 10
+
+[node name="Key" type="Label" parent="Panel/Pages/Controls/List/R7"]
+text = "Q"
+rect_min_size = Vector2( 190, 0 )
+align = 1
+custom_styles/normal = SubResource( 1 )
+custom_colors/font_color = Color( 0.078431, 0.047059, 0.094118, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 0 )
+
+[node name="Desc" type="Label" parent="Panel/Pages/Controls/List/R7"]
+text = "Shield Break  (breaks shields + cracked stone)"
+
+[node name="R8" type="HBoxContainer" parent="Panel/Pages/Controls/List"]
+custom_constants/separation = 10
+
+[node name="Key" type="Label" parent="Panel/Pages/Controls/List/R8"]
+text = "HOLD SPACE (falling)"
+rect_min_size = Vector2( 190, 0 )
+align = 1
+custom_styles/normal = SubResource( 1 )
+custom_colors/font_color = Color( 0.078431, 0.047059, 0.094118, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 0 )
+
+[node name="Desc" type="Label" parent="Panel/Pages/Controls/List/R8"]
+text = "Wind Gust glide / ride updrafts"
+
+[node name="R9" type="HBoxContainer" parent="Panel/Pages/Controls/List"]
+custom_constants/separation = 10
+
+[node name="Key" type="Label" parent="Panel/Pages/Controls/List/R9"]
+text = "E / ENTER"
+rect_min_size = Vector2( 190, 0 )
+align = 1
+custom_styles/normal = SubResource( 1 )
+custom_colors/font_color = Color( 0.078431, 0.047059, 0.094118, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 0 )
+
+[node name="Desc" type="Label" parent="Panel/Pages/Controls/List/R9"]
+text = "Talk / continue dialogue"
+
+[node name="R10" type="HBoxContainer" parent="Panel/Pages/Controls/List"]
+custom_constants/separation = 10
+
+[node name="Key" type="Label" parent="Panel/Pages/Controls/List/R10"]
+text = "TAB / I"
+rect_min_size = Vector2( 190, 0 )
+align = 1
+custom_styles/normal = SubResource( 1 )
+custom_colors/font_color = Color( 0.078431, 0.047059, 0.094118, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 0 )
+
+[node name="Desc" type="Label" parent="Panel/Pages/Controls/List/R10"]
+text = "Inventory: map, fragments, abilities"
+
+[node name="R11" type="HBoxContainer" parent="Panel/Pages/Controls/List"]
+custom_constants/separation = 10
+
+[node name="Key" type="Label" parent="Panel/Pages/Controls/List/R11"]
+text = "ESC"
+rect_min_size = Vector2( 190, 0 )
+align = 1
+custom_styles/normal = SubResource( 1 )
+custom_colors/font_color = Color( 0.078431, 0.047059, 0.094118, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 0 )
+
+[node name="Desc" type="Label" parent="Panel/Pages/Controls/List/R11"]
+text = "Pause: resume, retry, controls, menu"
+
+[node name="Play" type="Control" parent="Panel/Pages"]
+margin_left = 0
+margin_top = 0
+margin_right = 568
+margin_bottom = 236
+
+[node name="Text" type="RichTextLabel" parent="Panel/Pages/Play"]
+bbcode_enabled = true
+bbcode_text = "[color=#ffb070]GOAL[/color]  Six corrupted Wardens hold the shattered forge-heart. Cross each region, defeat its Warden and reclaim the fragment it drops. The sixth Warden waits in the Throne Room.
+[color=#ffb070]HEARTS[/color]  You have 3 hearts. Hazards and pits cost one heart and return you to the last safe ledge. Lose all hearts and you rise again at the last forge brazier.
+[color=#ffb070]BRAZIERS[/color]  Touch a forge brazier to save your place and refill your hearts.
+[color=#ffb070]SPARKS & STARS[/color]  1 star for finishing, +1 for 75% of sparks, +1 for no falls OR beating par time. Stars and achievements are saved.
+[color=#ffb070]ABILITIES[/color]  Each region teaches a new power at its shard shrine: Dash, Climb, Swim, Shield Break, Wind Gust. Wardens telegraph every attack - watch for the glow, then punish."
+text = ""
+scroll_active = true
+margin_left = 0
+margin_top = 0
+margin_right = 568
+margin_bottom = 236
+
+[node name="Hud" type="Control" parent="Panel/Pages"]
+margin_left = 0
+margin_top = 0
+margin_right = 568
+margin_bottom = 236
+
+[node name="Screen" type="TextureRect" parent="Panel/Pages/Hud"]
+texture = ExtResource( 6 )
+expand = true
+stretch_mode = 1
+margin_left = 0
+margin_top = 6
+margin_right = 300
+margin_bottom = 175
+
+[node name="ScreenBorder" type="ReferenceRect" parent="Panel/Pages/Hud"]
+border_color = Color( 0.541176, 0.415686, 0.290196, 1 )
+editor_only = false
+margin_left = 0
+margin_top = 6
+margin_right = 300
+margin_bottom = 175
+
+[node name="Av" type="TextureRect" parent="Panel/Pages/Hud"]
+texture = SubResource( 2 )
+expand = true
+stretch_mode = 6
+mouse_filter = 2
+margin_left = 6
+margin_top = 12
+margin_right = 20
+margin_bottom = 26
+
+[node name="Ht0" type="TextureRect" parent="Panel/Pages/Hud"]
+texture = ExtResource( 8 )
+expand = false
+stretch_mode = 0
+mouse_filter = 2
+margin_left = 24
+margin_top = 14
+margin_right = 35
+margin_bottom = 24
+
+[node name="Ht1" type="TextureRect" parent="Panel/Pages/Hud"]
+texture = ExtResource( 8 )
+expand = false
+stretch_mode = 0
+mouse_filter = 2
+margin_left = 36
+margin_top = 14
+margin_right = 47
+margin_bottom = 24
+
+[node name="Ht2" type="TextureRect" parent="Panel/Pages/Hud"]
+texture = ExtResource( 8 )
+expand = false
+stretch_mode = 0
+mouse_filter = 2
+margin_left = 48
+margin_top = 14
+margin_right = 59
+margin_bottom = 24
+
+[node name="Sh" type="TextureRect" parent="Panel/Pages/Hud"]
+texture = SubResource( 3 )
+expand = true
+stretch_mode = 6
+mouse_filter = 2
+margin_left = 262
+margin_top = 12
+margin_right = 274
+margin_bottom = 24
+
+[node name="ShL" type="Label" parent="Panel/Pages/Hud"]
+text = "1/6"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 10 )
+mouse_filter = 2
+margin_left = 274
+margin_top = 10
+margin_right = 304
+margin_bottom = 26
+
+[node name="BossB" type="ColorRect" parent="Panel/Pages/Hud"]
+color = Color( 0.909804, 0.227451, 0.164706, 1 )
+margin_left = 90
+margin_top = 16
+margin_right = 210
+margin_bottom = 21
+
+[node name="Ab" type="TextureRect" parent="Panel/Pages/Hud"]
+texture = ExtResource( 11 )
+expand = true
+stretch_mode = 6
+mouse_filter = 2
+margin_left = 6
+margin_top = 152
+margin_right = 22
+margin_bottom = 168
+
+[node name="AbL" type="Label" parent="Panel/Pages/Hud"]
+text = "Swim"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 10 )
+mouse_filter = 2
+margin_left = 26
+margin_top = 152
+margin_right = 86
+margin_bottom = 168
+
+[node name="N0" type="Label" parent="Panel/Pages/Hud"]
+text = "1"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 12 )
+custom_colors/font_color = Color( 1, 0.815686, 0.25098, 1 )
+mouse_filter = 2
+margin_left = 6
+margin_top = 30
+margin_right = 22
+margin_bottom = 46
+
+[node name="N1" type="Label" parent="Panel/Pages/Hud"]
+text = "2"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 12 )
+custom_colors/font_color = Color( 1, 0.815686, 0.25098, 1 )
+mouse_filter = 2
+margin_left = 262
+margin_top = 30
+margin_right = 278
+margin_bottom = 46
+
+[node name="N2" type="Label" parent="Panel/Pages/Hud"]
+text = "3"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 12 )
+custom_colors/font_color = Color( 1, 0.815686, 0.25098, 1 )
+mouse_filter = 2
+margin_left = 140
+margin_top = 26
+margin_right = 156
+margin_bottom = 42
+
+[node name="N3" type="Label" parent="Panel/Pages/Hud"]
+text = "4"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 12 )
+custom_colors/font_color = Color( 1, 0.815686, 0.25098, 1 )
+mouse_filter = 2
+margin_left = 40
+margin_top = 138
+margin_right = 56
+margin_bottom = 154
+
+[node name="N4" type="Label" parent="Panel/Pages/Hud"]
+text = "5"
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 12 )
+custom_colors/font_color = Color( 1, 0.815686, 0.25098, 1 )
+mouse_filter = 2
+margin_left = 150
+margin_top = 96
+margin_right = 166
+margin_bottom = 112
+
+[node name="Legend" type="Label" parent="Panel/Pages/Hud"]
+text = "1  TOP LEFT - \"Am I alive?\" Kael and 3 hearts, sparks and your objective.
+2  TOP RIGHT - \"How far am I?\" Fragments reclaimed out of six.
+3  TOP CENTRE - Warden health bar. Only shown during boss fights.
+4  BOTTOM LEFT - \"What can I do?\" The ability this region teaches.
+5  CENTRE - feedback messages, checkpoints and title cards."
+align = 0
+valign = 0
+custom_fonts/font = ExtResource( 10 )
+custom_colors/font_color = Color( 0.909804, 0.862745, 0.815686, 1 )
+autowrap = true
+rect_min_size = Vector2( 252, 0 )
+mouse_filter = 2
+margin_left = 316
+margin_top = 4
+margin_right = 568
+margin_bottom = 234
+
+[node name="Back" type="Button" parent="."]
+text = "BACK"
+margin_left = 270
+margin_top = 328
+margin_right = 370
+margin_bottom = 352
+

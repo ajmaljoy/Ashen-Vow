@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://Scripts/Actors/Player.gd" type="Script" id=1]
+[ext_resource path="res://Resources/SpriteFrames/kael.tres" type="SpriteFrames" id=2]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 5, 11 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 13, 12 )
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 24, 15 )
+
+[node name="Player" type="KinematicBody2D"]
+script = ExtResource( 1 )
+collision_layer = 2
+collision_mask = 1
+
+[node name="Sprite" type="AnimatedSprite" parent="."]
+position = Vector2( 0, -14 )
+frames = ExtResource( 2 )
+animation = "idle"
+playing = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 0, -11 )
+shape = SubResource( 1 )
+
+[node name="AttackArea" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+position = Vector2( 15, -12 )
+shape = SubResource( 2 )
+
+[node name="SmashArea" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SmashArea"]
+position = Vector2( 14, -12 )
+shape = SubResource( 3 )
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 10
+lifetime = 0.45
+one_shot = true
+explosiveness = 1
+direction = Vector2( 0, -1 )
+spread = 80
+gravity = Vector2( 0, 120 )
+initial_velocity = 40
+initial_velocity_random = 0.5
+scale_amount = 2
+color = Color( 0.85, 0.75, 0.6, 0.8 )
+

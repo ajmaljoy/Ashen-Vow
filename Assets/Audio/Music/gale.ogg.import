@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/gale.ogg-f382c5c7f582057d8a98d74f3389a050.oggstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music/gale.ogg"
+dest_files=[ "res://.import/gale.ogg-f382c5c7f582057d8a98d74f3389a050.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

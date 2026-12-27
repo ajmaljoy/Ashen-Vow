@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://Scripts/Actors/Thrower.gd" type="Script" id=1]
+[ext_resource path="res://Resources/SpriteFrames/stone_proj.tres" type="SpriteFrames" id=2]
+[ext_resource path="res://Resources/Shaders/flash.shader" type="Shader" id=3]
+[ext_resource path="res://Resources/SpriteFrames/stone_thrower.tres" type="SpriteFrames" id=4]
+
+[sub_resource type="ShaderMaterial" id=1]
+resource_local_to_scene = true
+shader = ExtResource( 3 )
+shader_param/flash = 0
+shader_param/flash_color = Color( 1, 1, 1, 1 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 6, 11 )
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 6, 10 )
+
+[node name="StoneThrower" type="KinematicBody2D"]
+script = ExtResource( 1 )
+collision_layer = 4
+collision_mask = 1
+max_hp = 2
+arc = true
+push = false
+death_color = Color( 0.878431, 0.784314, 0.564706, 1 )
+projectile_frames = ExtResource( 2 )
+cooldown = 2.3
+editor_description = "Rock-Cannoneer"
+
+[node name="Sprite" type="AnimatedSprite" parent="."]
+material = SubResource( 1 )
+position = Vector2( 0, -14 )
+frames = ExtResource( 4 )
+animation = "idle"
+playing = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 0, -11 )
+shape = SubResource( 2 )
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2( 0, -11 )
+shape = SubResource( 3 )
+

@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://Scripts/Actors/Soldier.gd" type="Script" id=1]
+[ext_resource path="res://Resources/Shaders/flash.shader" type="Shader" id=2]
+[ext_resource path="res://Resources/SpriteFrames/forge_soldier.tres" type="SpriteFrames" id=3]
+
+[sub_resource type="ShaderMaterial" id=1]
+resource_local_to_scene = true
+shader = ExtResource( 2 )
+shader_param/flash = 0
+shader_param/flash_color = Color( 1, 1, 1, 1 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 6, 12 )
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 6, 11 )
+
+[sub_resource type="RectangleShape2D" id=4]
+extents = Vector2( 14, 11 )
+
+[node name="ForgeSoldier" type="KinematicBody2D"]
+script = ExtResource( 1 )
+collision_layer = 4
+collision_mask = 1
+max_hp = 4
+shielded = true
+death_color = Color( 1, 0.815686, 0.25098, 1 )
+editor_description = "Elite Sentinel"
+
+[node name="Sprite" type="AnimatedSprite" parent="."]
+material = SubResource( 1 )
+position = Vector2( 0, -14 )
+frames = ExtResource( 3 )
+animation = "walk"
+playing = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 0, -12 )
+shape = SubResource( 2 )
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2( 0, -12 )
+shape = SubResource( 3 )
+
+[node name="StrikeArea" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StrikeArea"]
+position = Vector2( 16, -12 )
+shape = SubResource( 4 )
+

@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/ember.ogg-34132613545fdef90bbb6fbb105c16ae.oggstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music/ember.ogg"
+dest_files=[ "res://.import/ember.ogg-34132613545fdef90bbb6fbb105c16ae.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0
